@@ -1,0 +1,21 @@
+{
+  "run_started_utc": "2026-08-01T22:44:22.503421+00:00",
+  "source_sample": "final_project/experiments/sample200_t0/pilot_sample.jsonl",
+  "source_sample_size": 200,
+  "ollama_limit": 100,
+  "ollama_model": "mistral:latest",
+  "ollama_temperature": 0.0,
+  "methods": [
+    {
+      "method": "Ollama mistral:latest",
+      "sample_size": 100,
+      "total_seconds": 842.9991545374505,
+      "invalid_outputs": 0,
+      "configuration": {
+        "api": "http://127.0.0.1:11434/api/generate",
+        "temperature": 0.0,
+        "format": "json"
+      }
+    }
+  ]
+}

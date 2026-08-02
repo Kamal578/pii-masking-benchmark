@@ -1,0 +1,38 @@
+{
+  "run_started_utc": "2026-08-01T21:51:30.260719+00:00",
+  "source_sample": "final_project/experiments/sample200_t0/pilot_sample.jsonl",
+  "source_sample_size": 200,
+  "ollama_limit": 50,
+  "ollama_model": "llama3.1:latest",
+  "methods": [
+    {
+      "method": "Presidio + Field Rules",
+      "sample_size": 200,
+      "total_seconds": 5.464659040095285,
+      "configuration": {
+        "base": "Presidio AnalyzerEngine with en_core_web_sm",
+        "augmentation": "non-overlapping field-value regex rules mapped to the shared taxonomy",
+        "field_rule_native_labels": [
+          "DATE_TIME",
+          "EMAIL_ADDRESS",
+          "LOCATION",
+          "PERSON",
+          "PHONE_NUMBER",
+          "STREET_ADDRESS",
+          "US_DRIVER_LICENSE"
+        ]
+      }
+    },
+    {
+      "method": "Ollama llama3.1:latest",
+      "sample_size": 50,
+      "total_seconds": 399.02668837469537,
+      "invalid_outputs": 0,
+      "configuration": {
+        "api": "http://127.0.0.1:11434/api/generate",
+        "temperature": 0,
+        "format": "json"
+      }
+    }
+  ]
+}

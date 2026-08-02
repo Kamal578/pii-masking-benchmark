@@ -1,0 +1,172 @@
+{
+  "gemini_raw_vs_recovered": {
+    "raw_generated_offsets": {
+      "tp": 32,
+      "fp": 935,
+      "fn": 897,
+      "precision": 0.033092037228541885,
+      "recall": 0.03444564047362755,
+      "f1": 0.03375527426160338
+    },
+    "validated_recovered_offsets": {
+      "tp": 613,
+      "fp": 375,
+      "fn": 316,
+      "precision": 0.6204453441295547,
+      "recall": 0.6598493003229279,
+      "f1": 0.6395409494001043
+    },
+    "raw_invalid_offsets": 50,
+    "raw_text_offset_mismatches": 919,
+    "repair_counts": {
+      "raw_items": 1017,
+      "repaired": 964,
+      "invalid_offsets": 50,
+      "text_offset_mismatch": 919,
+      "unrecoverable": 0
+    }
+  },
+  "error_diagnostics": {
+    "Presidio": {
+      "tp": 241,
+      "duplicate_predictions": 0,
+      "complete_misses": 476,
+      "correct_text_wrong_label": 102,
+      "boundary_mismatch": 81,
+      "overlap_wrong_label": 29,
+      "unsupported_or_unannotated_plausible_pii": 384,
+      "overextended_boundaries": 23
+    },
+    "Gemini Flash": {
+      "tp": 613,
+      "duplicate_predictions": 0,
+      "unsupported_or_unannotated_plausible_pii": 285,
+      "complete_misses": 185,
+      "correct_text_wrong_label": 33,
+      "boundary_mismatch": 74,
+      "overextended_boundaries": 63,
+      "overlap_wrong_label": 24
+    },
+    "Presidio + Field Rules": {
+      "tp": 365,
+      "duplicate_predictions": 0,
+      "complete_misses": 343,
+      "unsupported_or_unannotated_plausible_pii": 471,
+      "correct_text_wrong_label": 90,
+      "overlap_wrong_label": 19,
+      "boundary_mismatch": 112,
+      "overextended_boundaries": 68
+    }
+  },
+  "wrong_label_confusions": {
+    "Presidio": {
+      "ID->PHONE": 34,
+      "LOCATION->ORGANIZATION": 23,
+      "ADDRESS->NAME": 13,
+      "LOCATION->NAME": 11,
+      "PHONE->ID": 7,
+      "ID->ORGANIZATION": 7,
+      "ID->NAME": 5,
+      "NAME->ORGANIZATION": 5,
+      "ID->EMAIL": 4,
+      "ADDRESS->DATE": 4,
+      "ADDRESS->LOCATION": 3,
+      "PHONE->DATE": 3
+    },
+    "Gemini Flash": {
+      "LOCATION->ADDRESS": 23,
+      "ID->PHONE": 15,
+      "ID->EMAIL": 7,
+      "ID->NAME": 6,
+      "PHONE->ID": 2,
+      "NAME->ID": 1,
+      "NAME->LOCATION": 1,
+      "ADDRESS->PHONE": 1,
+      "ADDRESS->LOCATION": 1
+    },
+    "Presidio + Field Rules": {
+      "ID->PHONE": 22,
+      "LOCATION->ORGANIZATION": 22,
+      "ADDRESS->NAME": 12,
+      "ID->NAME": 7,
+      "LOCATION->NAME": 7,
+      "ID->ORGANIZATION": 6,
+      "NAME->ORGANIZATION": 4,
+      "ID->EMAIL": 4,
+      "ADDRESS->DATE": 4,
+      "ADDRESS->LOCATION": 3,
+      "NAME->ID": 3,
+      "PHONE->ID": 3
+    }
+  },
+  "latency": {
+    "Presidio main 200": {
+      "n": 200,
+      "total": 10.222422013408504,
+      "median": 0.04356625000946224,
+      "p95": 0.05491987733985298,
+      "max": 1.4523684999439865,
+      "mean": 0.05111211006704252
+    },
+    "Gemini Flash main 200": {
+      "n": 200,
+      "total": 309.55913510976825,
+      "median": 1.4105466249748133,
+      "p95": 2.7290490666462577,
+      "max": 4.10434320801869,
+      "mean": 1.5477956755488413
+    },
+    "Presidio first100": {
+      "n": 100,
+      "total": 5.811184834106825,
+      "median": 0.04363443749025464,
+      "p95": 0.05549843747867271,
+      "max": 1.4523684999439865,
+      "mean": 0.05811184834106825
+    },
+    "Gemini Flash first100": {
+      "n": 100,
+      "total": 154.6060888627544,
+      "median": 1.4319915625383146,
+      "p95": 2.7065975312783848,
+      "max": 3.490763165988028,
+      "mean": 1.546060888627544
+    },
+    "Presidio + Field Rules first100": {
+      "n": 100,
+      "total": 3.435539841768332,
+      "median": 0.020261270576156676,
+      "p95": 0.02999725209665485,
+      "max": 1.4018442500382662,
+      "mean": 0.03435539841768332
+    },
+    "Ollama Llama 3.1 first100": {
+      "n": 100,
+      "total": 909.0601029203972,
+      "median": 7.88018033298431,
+      "p95": 19.852586477447765,
+      "max": 32.37191874999553,
+      "mean": 9.090601029203972
+    },
+    "Ollama Mistral first100": {
+      "n": 100,
+      "total": 842.9991545374505,
+      "median": 7.371404728968628,
+      "p95": 17.581054278870575,
+      "max": 29.379511708044447,
+      "mean": 8.429991545374506
+    }
+  },
+  "ollama_load_info": {
+    "Ollama Llama 3.1": {
+      "first_load_duration_ns": 1744250750,
+      "total_load_duration_ns": 10983115034,
+      "nonzero_load_events": 100
+    },
+    "Ollama Mistral": {
+      "first_load_duration_ns": 6332535875,
+      "total_load_duration_ns": 8053052748,
+      "nonzero_load_events": 100
+    }
+  }
+}

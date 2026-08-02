@@ -1,0 +1,116 @@
+{
+  "sample_size": 100,
+  "bootstrap_resamples": 5000,
+  "f1_ci": {
+    "Presidio": [
+      0.1985058697972252,
+      0.29551954242135364
+    ],
+    "Presidio + Field Rules": [
+      0.28937007874015747,
+      0.39999999999999997
+    ],
+    "Ollama Llama 3.1": [
+      0.3958090803259604,
+      0.5406593406593406
+    ],
+    "Ollama Mistral": [
+      0.44745057232049945,
+      0.5869565217391305
+    ],
+    "Gemini Flash": [
+      0.5395256916996047,
+      0.6733266733266734
+    ]
+  },
+  "f1_difference_ci": {
+    "Gemini Flash - Ollama Mistral": [
+      0.03294044665012419,
+      0.15157455850221513
+    ],
+    "Gemini Flash - Ollama Llama 3.1": [
+      0.07365735973189036,
+      0.20624914931264465
+    ],
+    "Ollama Mistral - Ollama Llama 3.1": [
+      -0.018589247198925518,
+      0.11012643776579062
+    ],
+    "Ollama Mistral - Presidio + Field Rules": [
+      0.09275876645912812,
+      0.25187951207368675
+    ]
+  },
+  "metrics": [
+    {
+      "method": "Presidio",
+      "tp": 121,
+      "fp": 376,
+      "fn": 361,
+      "precision": 0.24346076458752516,
+      "recall": 0.25103734439834025,
+      "f1": 0.24719101123595505,
+      "total_seconds": 5.811184834106825,
+      "avg_seconds": 0.05811184834106825,
+      "median_seconds": 0.04363443749025464,
+      "max_seconds": 1.4523684999439865,
+      "invalid_outputs": 0
+    },
+    {
+      "method": "Presidio + Field Rules",
+      "tp": 195,
+      "fp": 449,
+      "fn": 287,
+      "precision": 0.3027950310559006,
+      "recall": 0.4045643153526971,
+      "f1": 0.3463587921847247,
+      "total_seconds": 3.435539841768332,
+      "avg_seconds": 0.03435539841768332,
+      "median_seconds": 0.020261270576156676,
+      "max_seconds": 1.4018442500382662,
+      "invalid_outputs": 0
+    },
+    {
+      "method": "Ollama Llama 3.1",
+      "tp": 220,
+      "fp": 231,
+      "fn": 262,
+      "precision": 0.4878048780487805,
+      "recall": 0.45643153526970953,
+      "f1": 0.4715969989281886,
+      "total_seconds": 909.0601029203972,
+      "avg_seconds": 9.090601029203972,
+      "median_seconds": 7.88018033298431,
+      "max_seconds": 32.37191874999553,
+      "invalid_outputs": 0
+    },
+    {
+      "method": "Ollama Mistral",
+      "tp": 235,
+      "fp": 191,
+      "fn": 247,
+      "precision": 0.5516431924882629,
+      "recall": 0.487551867219917,
+      "f1": 0.5176211453744494,
+      "total_seconds": 842.9991545374505,
+      "avg_seconds": 8.429991545374506,
+      "median_seconds": 7.371404728968628,
+      "max_seconds": 29.379511708044447,
+      "invalid_outputs": 0
+    },
+    {
+      "method": "Gemini Flash",
+      "tp": 296,
+      "fp": 192,
+      "fn": 186,
+      "precision": 0.6065573770491803,
+      "recall": 0.6141078838174274,
+      "f1": 0.6103092783505155,
+      "total_seconds": 154.6060888627544,
+      "avg_seconds": 1.546060888627544,
+      "median_seconds": 1.4319915625383146,
+      "max_seconds": 3.490763165988028,
+      "invalid_outputs": 0
+    }
+  ]
+}

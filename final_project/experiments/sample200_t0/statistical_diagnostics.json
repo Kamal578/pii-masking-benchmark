@@ -1,0 +1,128 @@
+{
+  "bootstrap_samples": 5000,
+  "paired_randomization_samples": 10000,
+  "overall": {
+    "Presidio": {
+      "precision": 0.25583864118895966,
+      "recall": 0.25941872981700753,
+      "f1": 0.25761624799572425,
+      "precision_ci95": [
+        0.2198852772466539,
+        0.29398663697104677
+      ],
+      "recall_ci95": [
+        0.22087912087912087,
+        0.30066079295154186
+      ],
+      "f1_ci95": [
+        0.2224633749321758,
+        0.2931937172774869
+      ]
+    },
+    "Gemini Flash": {
+      "precision": 0.6204453441295547,
+      "recall": 0.6598493003229279,
+      "f1": 0.6395409494001043,
+      "precision_ci95": [
+        0.5736137667304015,
+        0.6648822269807281
+      ],
+      "recall_ci95": [
+        0.6017441860465116,
+        0.7181719260065288
+      ],
+      "f1_ci95": [
+        0.5923118570655116,
+        0.6839323467230444
+      ]
+    }
+  },
+  "f1_difference_gemini_minus_presidio": {
+    "estimate": 0.38192470140438006,
+    "bootstrap_mean": 0.3820971824182082,
+    "ci95": [
+      0.3299963492132898,
+      0.4323461331790187
+    ],
+    "paired_randomization_p_two_sided": 9.999000099990002e-05
+  },
+  "macro_f1_supported_categories_only": {
+    "Presidio": 0.27664311440797323,
+    "Gemini Flash": 0.6450672499518452
+  },
+  "macro_f1_including_unsupported_categories": {
+    "Presidio": 0.24206272510697657,
+    "Gemini Flash": 0.5644338437078645
+  },
+  "character_level_label_aware": {
+    "Presidio": {
+      "tp": 3711,
+      "fp": 7949,
+      "fn": 5737,
+      "precision": 0.3182675814751286,
+      "recall": 0.39278154106689245,
+      "f1": 0.3516202387720296,
+      "zero_unmasked_gold_pii_documents": 31,
+      "zero_unmasked_gold_pii_rate": 0.155
+    },
+    "Gemini Flash": {
+      "tp": 7515,
+      "fp": 4460,
+      "fn": 1933,
+      "precision": 0.6275574112734864,
+      "recall": 0.7954064352243861,
+      "f1": 0.7015824114269711,
+      "zero_unmasked_gold_pii_documents": 105,
+      "zero_unmasked_gold_pii_rate": 0.525
+    }
+  },
+  "error_diagnostics": {
+    "Presidio": {
+      "correct_span_wrong_label": 160,
+      "same_label_overlap_wrong_boundary_gold_items": 84,
+      "complete_missed_gold_items": 604,
+      "duplicate_predictions": 0
+    },
+    "Gemini Flash": {
+      "correct_span_wrong_label": 33,
+      "same_label_overlap_wrong_boundary_gold_items": 74,
+      "complete_missed_gold_items": 242,
+      "duplicate_predictions": 0
+    }
+  },
+  "per_document_f1_difference_histogram": [
+    {
+      "range": "[-1.00,-0.75)",
+      "documents": 2
+    },
+    {
+      "range": "[-0.75,-0.50)",
+      "documents": 3
+    },
+    {
+      "range": "[-0.50,-0.25)",
+      "documents": 8
+    },
+    {
+      "range": "[-0.25,0.00)",
+      "documents": 15
+    },
+    {
+      "range": "[0.00,0.25)",
+      "documents": 55
+    },
+    {
+      "range": "[0.25,0.50)",
+      "documents": 34
+    },
+    {
+      "range": "[0.50,0.75)",
+      "documents": 49
+    },
+    {
+      "range": "[0.75,1.00]",
+      "documents": 34
+    }
+  ],
+  "notes": "Bootstrap resampling and paired randomization were performed at document level so entities from the same document are not treated as independent observations."
+}

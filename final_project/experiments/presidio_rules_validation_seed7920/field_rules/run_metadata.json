@@ -1,0 +1,28 @@
+{
+  "run_started_utc": "2026-08-02T00:04:32.250857+00:00",
+  "source_sample": "final_project/experiments/presidio_rules_validation_seed7920/pilot_sample.jsonl",
+  "source_sample_size": 200,
+  "ollama_limit": 50,
+  "ollama_model": "llama3.1:latest",
+  "ollama_temperature": 0.0,
+  "methods": [
+    {
+      "method": "Presidio + Field Rules",
+      "sample_size": 200,
+      "total_seconds": 5.054590337094851,
+      "configuration": {
+        "base": "Presidio AnalyzerEngine with en_core_web_sm",
+        "augmentation": "non-overlapping field-value regex rules mapped to the shared taxonomy",
+        "field_rule_native_labels": [
+          "DATE_TIME",
+          "EMAIL_ADDRESS",
+          "LOCATION",
+          "PERSON",
+          "PHONE_NUMBER",
+          "STREET_ADDRESS",
+          "US_DRIVER_LICENSE"
+        ]
+      }
+    }
+  ]
+}

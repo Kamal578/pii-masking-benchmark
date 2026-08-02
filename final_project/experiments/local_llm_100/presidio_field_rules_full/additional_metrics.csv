@@ -1,0 +1,2 @@
+method,tp,fp,fn,precision,recall,f1
+Presidio + Field Rules,365,867,564,0.2962662337662338,0.39289558665231433,0.3378065710319297

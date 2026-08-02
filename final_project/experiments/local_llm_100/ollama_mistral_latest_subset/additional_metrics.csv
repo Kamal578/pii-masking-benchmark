@@ -1,0 +1,2 @@
+method,tp,fp,fn,precision,recall,f1
+Ollama mistral:latest,235,191,247,0.5516431924882629,0.487551867219917,0.5176211453744494

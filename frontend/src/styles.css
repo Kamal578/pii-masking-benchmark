@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background: #020617;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.ambient-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 0%, black, transparent 68%);
+}
+
+.ambient-orb {
+  position: fixed;
+  z-index: -2;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 9999px;
+  filter: blur(70px);
+  opacity: 0.28;
+}
+
+.ambient-orb-a {
+  top: -8rem;
+  left: -8rem;
+  background: #0891b2;
+}
+
+.ambient-orb-b {
+  right: -10rem;
+  top: 16rem;
+  background: #7c3aed;
+}
+
+.bar-blue {
+  background: linear-gradient(90deg, #22d3ee, #2563eb);
+}
+
+.bar-violet {
+  background: linear-gradient(90deg, #a78bfa, #ec4899);
+}
+
+@layer components {
+  .hero-card {
+    @apply overflow-hidden rounded-[2rem] border border-white/10 bg-slate-900/70 p-6 shadow-2xl shadow-cyan-950/30 backdrop-blur md:p-8;
+  }
+
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    inset: 2rem;
+    z-index: -1;
+    border-radius: 2rem;
+    background: radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.18), transparent 35%),
+      radial-gradient(circle at 80% 40%, rgba(168, 85, 247, 0.16), transparent 30%);
+  }
+
+  .hero-score-card {
+    @apply rounded-[1.5rem] border border-white/10 bg-slate-950/70 p-5 shadow-xl shadow-slate-950/40 ring-1 ring-white/5;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-black uppercase tracking-[0.24em] text-cyan-100;
+  }
+
+  .hero-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm font-semibold text-slate-200 shadow-lg shadow-slate-950/20;
+  }
+
+  .panel {
+    @apply rounded-[1.6rem] border border-white/10 bg-slate-900/78 p-5 shadow-xl shadow-slate-950/30 backdrop-blur;
+  }
+
+  .panel-live {
+    @apply bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-cyan-950/40;
+  }
+
+  .section-title {
+    @apply flex items-center gap-2 text-lg font-black text-white;
+  }
+
+  .input-area {
+    @apply min-h-64 w-full resize-y rounded-2xl border border-cyan-400/20 bg-slate-950/80 p-4 font-mono text-sm leading-6 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-300 focus:ring-4 focus:ring-cyan-500/15;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-black text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:scale-[1.01] hover:from-cyan-300 hover:to-blue-400 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-sm font-bold text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/10;
+  }
+
+  .toggle-row {
+    @apply flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-300;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-sm font-semibold text-emerald-100;
+  }
+
+  .status-pill-neutral {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-500/30 bg-slate-500/10 px-3 py-1.5 text-sm font-semibold text-slate-200;
+  }
+
+  .status-pill-warning {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-sm font-semibold text-amber-100;
+  }
+
+  .kpi-card {
+    @apply flex items-start gap-4 rounded-[1.35rem] border border-white/10 bg-white/[0.045] p-4 shadow-xl shadow-slate-950/20 backdrop-blur transition hover:border-cyan-300/30 hover:bg-white/[0.065];
+  }
+
+  .kpi-icon {
+    @apply rounded-2xl border border-cyan-300/20 bg-cyan-300/10 p-3 text-cyan-100;
+  }
+
+  .showcase-card {
+    @apply grid gap-1 rounded-[1.35rem] border border-white/10 bg-slate-950/60 p-4 text-left transition hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-slate-900/90 hover:shadow-xl hover:shadow-cyan-950/20;
+  }
+
+  .winner-chip {
+    @apply inline-flex rounded-full px-2.5 py-1 text-xs font-black uppercase tracking-wide;
+  }
+
+  .winner-gemini {
+    @apply border border-violet-300/30 bg-violet-400/10 text-violet-100;
+  }
+
+  .winner-presidio {
+    @apply border border-cyan-300/30 bg-cyan-400/10 text-cyan-100;
+  }
+
+  .mini-score {
+    @apply rounded-xl border border-white/10 bg-white/[0.035] p-3;
+  }
+
+  .mini-score-hot {
+    @apply border-emerald-300/20 bg-emerald-400/10;
+  }
+
+  .example-card {
+    @apply grid gap-1 rounded-xl border border-white/10 bg-slate-950/60 p-3 text-left transition hover:border-cyan-300/35 hover:bg-slate-900;
+  }
+
+  .method-card {
+    @apply overflow-hidden rounded-[1.6rem] border border-white/10 bg-slate-900/80 p-5 shadow-xl shadow-slate-950/30 backdrop-blur;
+  }
+
+  .method-card-presidio {
+    @apply bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-cyan-950/35;
+  }
+
+  .method-card-gemini {
+    @apply bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-violet-950/35;
+  }
+
+  .entity-count {
+    @apply rounded-full px-3 py-1 text-sm font-black;
+  }
+
+  .entity-count-presidio {
+    @apply border border-cyan-300/30 bg-cyan-400/10 text-cyan-100;
+  }
+
+  .entity-count-gemini {
+    @apply border border-violet-300/30 bg-violet-400/10 text-violet-100;
+  }
+
+  .masked-output {
+    @apply mt-2 whitespace-pre-wrap rounded-2xl border border-white/10 bg-slate-950/80 p-4 text-sm leading-6 text-slate-100 shadow-inner shadow-slate-950/50;
+  }
+
+  .metric-card {
+    @apply rounded-2xl border border-white/10 bg-slate-950/70 p-4 shadow-lg shadow-slate-950/20;
+  }
+
+  .data-table {
+    @apply w-full border-collapse bg-slate-950/80 text-sm;
+  }
+
+  .data-table th {
+    @apply sticky top-0 z-10 bg-slate-900/95 px-3 py-2 text-left text-xs font-black uppercase tracking-wide text-slate-400 backdrop-blur;
+  }
+
+  .data-table td {
+    @apply border-t border-white/10 px-3 py-2 align-top text-slate-200;
+  }
+
+  .label-chip {
+    @apply inline-flex rounded-full border border-cyan-300/20 bg-cyan-400/10 px-2 py-1 text-xs font-black text-cyan-100;
+  }
+}

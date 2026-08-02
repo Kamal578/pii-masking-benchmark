@@ -1,0 +1,2 @@
+method,tp,fp,fn,precision,recall,f1
+Ollama llama3.1:latest,98,96,135,0.5051546391752577,0.4206008583690987,0.4590163934426229
